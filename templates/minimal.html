@@ -1,0 +1,66 @@
+<!-- Minimal template placeholders: {{name}}, {{role}}, {{headline}}, {{contact}}, {{summary}}, {{skills}}, {{education}}, {{experience}}, {{projects}}, {{certifications}}, {{languages}} -->
+
+<div class="t-min">
+  <header class="t-min__hdr">
+    <div class="t-min__names">
+      <div class="t-min__name">{{name}}</div>
+      <div class="t-min__headline">{{headline}}</div>
+    </div>
+    <div class="t-min__contact">{{contact}}</div>
+  </header>
+
+  <div class="t-min__cols">
+    <main>
+      <section class="t-min__sec">
+        <h3>Summary</h3>
+        <div class="t-min__body">{{summary}}</div>
+      </section>
+
+      <section class="t-min__sec">
+        <h3>Experience</h3>
+        <div class="t-min__body">{{experience}}</div>
+      </section>
+
+      <section class="t-min__sec">
+        <h3>Projects</h3>
+        <div class="t-min__body">{{projects}}</div>
+      </section>
+    </main>
+
+    <aside>
+      <section class="t-min__sec">
+        <h3>Skills</h3>
+        <div class="t-min__body">{{skills}}</div>
+      </section>
+
+      <section class="t-min__sec">
+        <h3>Education</h3>
+        <div class="t-min__body">{{education}}</div>
+      </section>
+
+      <section class="t-min__sec">
+        <h3>Certifications</h3>
+        <div class="t-min__body">{{certifications}}</div>
+      </section>
+
+      <section class="t-min__sec">
+        <h3>Languages</h3>
+        <div class="t-min__body">{{languages}}</div>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<style>
+  .t-min{ font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; color:#111827; }
+  .t-min__hdr{ display:flex; justify-content:space-between; gap:16px; border-bottom:1px solid #e5e7eb; padding-bottom:10px; margin-bottom:14px; }
+  .t-min__name{ font-size:28px; font-weight:900; letter-spacing:-0.3px; }
+  .t-min__headline{ margin-top:4px; font-size:12.5px; color:#374151; font-weight:700; }
+  .t-min__contact{ text-align:right; white-space:pre-line; font-size:12px; color:#374151; line-height:1.35; }
+  .t-min__cols{ display:grid; grid-template-columns: 1fr 0.42fr; gap:18px; }
+  .t-min__sec{ margin-bottom:12px; }
+  .t-min__sec h3{ font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:#374151; margin:0 0 8px; }
+  .t-min__body{ font-size:13px; line-height:1.55; color:#111827; white-space:pre-line; }
+  @media print{ .t-min{ color:#000; } }
+</style>
+

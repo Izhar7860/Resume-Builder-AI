@@ -1,0 +1,68 @@
+<!-- Dark theme template placeholders: {{name}}, {{headline}}, {{contact}}, {{summary}}, {{skills}}, {{education}}, {{experience}}, {{projects}}, {{certifications}}, {{languages}} -->
+
+<div class="t-dark">
+  <div class="t-dark__hdr">
+    <div>
+      <div class="t-dark__name">{{name}}</div>
+      <div class="t-dark__headline">{{headline}}</div>
+    </div>
+    <div class="t-dark__contact">{{contact}}</div>
+  </div>
+
+  <div class="t-dark__split">
+    <main>
+      <section class="t-dark__sec">
+        <h3>Summary</h3>
+        <div class="t-dark__body">{{summary}}</div>
+      </section>
+
+      <section class="t-dark__sec">
+        <h3>Experience</h3>
+        <div class="t-dark__body">{{experience}}</div>
+      </section>
+
+      <section class="t-dark__sec">
+        <h3>Projects</h3>
+        <div class="t-dark__body">{{projects}}</div>
+      </section>
+    </main>
+
+    <aside>
+      <section class="t-dark__sec">
+        <h3>Skills</h3>
+        <div class="t-dark__body">{{skills}}</div>
+      </section>
+
+      <section class="t-dark__sec">
+        <h3>Education</h3>
+        <div class="t-dark__body">{{education}}</div>
+      </section>
+
+      <section class="t-dark__sec">
+        <h3>Certifications</h3>
+        <div class="t-dark__body">{{certifications}}</div>
+      </section>
+
+      <section class="t-dark__sec">
+        <h3>Languages</h3>
+        <div class="t-dark__body">{{languages}}</div>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<style>
+  .t-dark{ font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; color:#e5e7eb; background:#0b1220; border-radius:16px; padding:22px; }
+  .t-dark__hdr{ display:flex; justify-content:space-between; gap:16px; border-bottom:1px solid rgba(255,255,255,.12); padding-bottom:12px; margin-bottom:14px; }
+  .t-dark__name{ font-size:29px; font-weight:950; letter-spacing:-0.35px; color:#f8fafc; }
+  .t-dark__headline{ margin-top:5px; font-size:12.8px; font-weight:800; color:#93c5fd; }
+  .t-dark__contact{ text-align:right; white-space:pre-line; font-size:12.2px; color:#cbd5e1; line-height:1.35; }
+
+  .t-dark__split{ display:grid; grid-template-columns: 1fr 0.42fr; gap:18px; }
+  .t-dark__sec{ margin-bottom:14px; }
+  .t-dark__sec h3{ margin:0 0 8px; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#93c5fd; opacity:.95; }
+  .t-dark__body{ white-space:pre-line; font-size:13.2px; line-height:1.55; color:#e5e7eb; }
+
+  @media print{ .t-dark{ background:#fff; color:#000; border-radius:0; } .t-dark__sec h3{ color:#111827; } }
+</style>
+

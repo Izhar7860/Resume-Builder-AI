@@ -1,0 +1,76 @@
+<!-- Modern template (placeholders: {{name}}, {{role}}, {{headline}}, {{contact}}, {{summary}}, {{skills}}, {{education}}, {{experience}}, {{projects}}, {{certifications}}, {{languages}})
+     This file is intentionally template-only: the JS renderer replaces placeholders. -->
+
+<div class="t-modern">
+  <div class="t-top">
+    <div>
+      <div class="t-name">{{name}}</div>
+      <div class="t-headline">{{headline}}</div>
+    </div>
+    <div class="t-contact">{{contact}}</div>
+  </div>
+
+  <div class="t-grid">
+    <div class="t-main">
+      <section class="t-sec">
+        <h3>Professional Summary</h3>
+        <div class="t-summary">{{summary}}</div>
+      </section>
+
+      <section class="t-sec">
+        <h3>Experience</h3>
+        <div class="t-block">{{experience}}</div>
+      </section>
+
+      <section class="t-sec">
+        <h3>Projects</h3>
+        <div class="t-block">{{projects}}</div>
+      </section>
+    </div>
+
+    <aside class="t-side">
+      <section class="t-sec">
+        <h3>Skills</h3>
+        <div class="t-chips">{{skills}}</div>
+      </section>
+
+      <section class="t-sec">
+        <h3>Education</h3>
+        <div class="t-block">{{education}}</div>
+      </section>
+
+      <section class="t-sec">
+        <h3>Certifications</h3>
+        <div class="t-block">{{certifications}}</div>
+      </section>
+
+      <section class="t-sec">
+        <h3>Languages</h3>
+        <div class="t-block">{{languages}}</div>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<style>
+  .t-modern{ font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; color:#0f172a; }
+  .t-modern .t-top{ display:flex; justify-content:space-between; gap:16px; border-bottom:2px solid #e5e7eb; padding-bottom:12px; margin-bottom:14px; }
+  .t-name{ font-size:30px; font-weight:900; letter-spacing:-0.4px; line-height:1.1; }
+  .t-headline{ margin-top:6px; font-weight:700; color:#1f2937; font-size:13px; }
+  .t-contact{ text-align:right; white-space:pre-line; font-size:12.5px; color:#334155; line-height:1.4; }
+
+  .t-grid{ display:grid; grid-template-columns: 1fr 0.42fr; gap:18px; }
+  .t-main{ min-width:0; }
+
+  .t-sec h3{ font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#334155; margin:0 0 8px; }
+  .t-summary{ font-size:13.5px; color:#111827; line-height:1.5; white-space:pre-line; }
+  .t-block{ font-size:13.2px; color:#0f172a; line-height:1.5; white-space:pre-line; }
+
+  .t-chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .t-chips .chip{ background:#eef2ff; border:1px solid #e0e7ff; color:#3730a3; padding:6px 10px; border-radius:999px; font-size:12.2px; font-weight:650; }
+
+  @media print{
+    .t-modern{ color:#000; }
+  }
+</style>
+

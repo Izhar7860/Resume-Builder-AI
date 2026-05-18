@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Resume documents: collection: resumes
+    // Expected document fields:
+    // - userId (string)
+    // - resume_json (object)
+    // - selected_template (string)
+    // - ats_score (number)
+    // - createdAt/updatedAt (timestamp/string)
+    match /resumes/{resumeId} {
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      allow update: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow delete: if request.auth != null && resource.data.userId == request.auth.uid;
+    }
+  }
+}
+

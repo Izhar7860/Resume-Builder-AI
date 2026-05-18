@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Resume Builder SaaS</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <style>
+    /* minimal early style to prevent flash */
+    body{ margin:0; }
+  </style>
+  <link rel="stylesheet" href="./assets/styles.css" />
+
+  <!-- Firebase + html2pdf + AOS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- Load Firebase configuration -->
+  <script src="./assets/Firebase-config.js"></script>
+</head>
+<body data-theme="dark">
+  <div id="toastRoot" class="toast" aria-live="polite"></div>
+
+  <div class="wrap">
+    <div class="panel" style="margin-bottom:14px; padding:14px 16px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div class="brand">
+          <div class="b">Resume<span style="color:var(--accent)">AI</span></div>
+          <div style="color:var(--muted); font-size:13px; margin-left:10px;">ATS score + templates + live preview</div>
+        </div>
+
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <button id="btnToggleTheme" type="button"><i class="fa-solid fa-moon" style="margin-right:8px;"></i>Toggle theme</button>
+          <button id="btnDownloadPdf" class="primary" type="button"><i class="fa-solid fa-file-pdf" style="margin-right:8px;"></i>Download PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auth -->
+    <div id="pageAuth" class="appShell">
+      <div class="sidebar">
+        <div class="panel" style="padding:14px;">
+          <div style="font-weight:1000; font-size:14px;">Get started</div>
+          <div style="margin-top:8px;color:var(--muted); font-size:13px; line-height:1.5;">
+            Sign in to save multiple resumes, use AI assistance, and export ATS-friendly PDFs.
+          </div>
+        </div>
+      </div>
+      <div class="mainCol">
+        <div class="cards" style="grid-template-columns:1fr 1fr;">
+          <div class="panel">
+            <div class="hd"><div class="title">Login</div><div class="tag"><i class="fa-solid fa-right-to-bracket"></i> Firebase Auth</div></div>
+            <div class="bd">
+              <label for="loginEmail">Email</label>
+              <input id="loginEmail" type="email" placeholder="you@domain.com" />
+              <label for="loginPassword">Password</label>
+              <input id="loginPassword" type="password" placeholder="••••••••" />
+              <div style="margin-top:12px; display:flex; gap:10px;">
+                <button id="btnLogin" class="primary" type="button">Login</button>
+              </div>
+              <div class="help" style="margin-top:10px;">If you don’t have an account yet, use Signup.</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="hd"><div class="title">Signup</div><div class="tag"><i class="fa-solid fa-user-plus"></i> Firebase account</div></div>
+            <div class="bd">
+              <label for="signupEmail">Email</label>
+              <input id="signupEmail" type="email" placeholder="you@domain.com" />
+              <label for="signupPassword">Password</label>
+              <input id="signupPassword" type="password" placeholder="Create a strong password" />
+              <div style="margin-top:12px; display:flex; gap:10px;">
+                <button id="btnSignup" class="primary" type="button">Create account</button>
+              </div>
+              <div class="help" style="margin-top:10px;">Signup created with Firebase email/password authentication.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:14px;">
+          <div class="hd"><div class="title">Demo credentials?</div><div class="tag">Local config</div></div>
+          <div class="bd">
+            <div class="help">
+              Set <b>window.FIREBASE_CONFIG</b> in this file before running.
+              Enable Firestore and create a <b>resumes</b> collection for storage.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard + Builder Shell -->
+    <div id="pageDashboard" class="appShell hidden">
+      <aside class="sidebar">
+        <div class="panel">
+          <div class="hd"><div class="title">Navigation</div><div class="tag"><i class="fa-solid fa-bolt"></i> SaaS</div></div>
+          <div class="bd">
+            <div class="nav">
+              <div class="item active" data-nav="dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</div>
+              <div class="item" data-nav="builder"><i class="fa-solid fa-pen-to-square"></i> Builder</div>
+              <div class="item" data-nav="ats"><i class="fa-solid fa-circle-nodes"></i> ATS</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:14px;">
+          <div class="hd"><div class="title">Account</div><div class="tag">Session</div></div>
+          <div class="bd">
+            <button id="btnLogout" class="danger" type="button">Logout</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="mainCol">
+        <div class="panel" data-aos="fade-up">
+          <div class="hd">
+            <div class="title">Your resumes</div>
+            <div class="tag"><i class="fa-solid fa-file"></i> Manage</div>
+          </div>
+          <div class="bd">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center;">
+              <div style="color:var(--muted); font-size:13px;">Create, edit, and delete resumes. Changes auto-save.</div>
+              <div style="display:flex; gap:10px;">
+                <button id="btnNewResume" class="primary" type="button"><i class="fa-solid fa-plus" style="margin-right:8px;"></i>Create new</button>
+              </div>
+            </div>
+
+            <div id="resumesList" style="margin-top:14px;" class="cards" style="grid-template-columns:1fr 1fr;"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="pageBuilder" class="appShell hidden">
+      <aside class="sidebar">
+        <div class="panel">
+          <div class="hd"><div class="title">Navigation</div><div class="tag">ATS first</div></div>
+          <div class="bd">
+            <div class="nav">
+              <div class="item" data-nav="dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</div>
+              <div class="item active" data-nav="builder"><i class="fa-solid fa-pen-to-square"></i> Builder</div>
+              <div class="item" data-nav="ats"><i class="fa-solid fa-circle-nodes"></i> ATS</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:14px;">
+          <div class="hd"><div class="title">Quick actions</div><div class="tag"><i class="fa-solid fa-wand-magic-sparkles"></i> AI</div></div>
+          <div class="bd" style="display:flex; flex-direction:column; gap:10px;">
+            <button id="btnGoATS" class="primary" type="button"><i class="fa-solid fa-circle-check" style="margin-right:8px;"></i>Run ATS</button>
+            <button id="btnApplyAISummary" type="button"><i class="fa-solid fa-wand-magic" style="margin-right:8px;"></i>AI Summary</button>
+            <button id="btnApplyAISkills" type="button"><i class="fa-solid fa-wand-magic" style="margin-right:8px;"></i>AI Skill Suggestions</button>
+            <button id="btnApplyAIImprovements" type="button"><i class="fa-solid fa-list-check" style="margin-right:8px;"></i>AI Improvements</button>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:14px;">
+          <div class="hd"><div class="title">Template</div><div class="tag">Design</div></div>
+          <div class="bd">
+            <label for="templateSelect">Resume template</label>
+            <select id="templateSelect">
+              <option value="modern">Modern</option>
+              <option value="minimal">Minimal</option>
+              <option value="corporate">Corporate</option>
+              <option value="dark">Dark Theme</option>
+            </select>
+          </div>
+        </div>
+      </aside>
+
+      <main class="mainCol">
+        <div class="cards" style="grid-template-columns: 440px 1fr; align-items:start;">
+          <section class="panel" style="overflow:hidden;">
+            <div class="hd"><div class="title">Resume Builder</div><div class="tag">Live preview</div></div>
+            <div class="bd">
+              <div class="row2">
+                <div>
+                  <label for="fullName">Full name</label>
+                  <input id="fullName" placeholder="Jane Doe" />
+                </div>
+                <div>
+                  <label for="headline">Role / Headline</label>
+                  <input id="headline" placeholder="Frontend Developer" />
+                </div>
+              </div>
+
+              <div class="row2">
+                <div>
+                  <label for="email">Email</label>
+                  <input id="email" placeholder="you@domain.com" />
+                </div>
+                <div>
+                  <label for="phone">Phone</label>
+                  <input id="phone" placeholder="+1 (555) 123-4567" />
+                </div>
+              </div>
+
+              <div>
+                <label for="address">Address</label>
+                <input id="address" placeholder="City, Country" />
+              </div>
+
+              <div class="row2">
+                <div>
+                  <label for="linkedin">LinkedIn</label>
+                  <input id="linkedin" placeholder="linkedin.com/in/username" />
+                </div>
+                <div>
+                  <label for="portfolio">Portfolio</label>
+                  <input id="portfolio" placeholder="your-site.com" />
+                </div>
+              </div>
+
+              <label for="professionalSummary">Professional Summary</label>
+              <textarea id="professionalSummary" placeholder="2–4 sentences about your impact..." style="min-height:110px;"></textarea>
+
+              <label for="skills">Skills (comma separated)</label>
+              <textarea id="skills" placeholder="React, TypeScript, Node.js, Accessibility..." style="min-height:90px;"></textarea>
+
+              <label for="education">Education</label>
+              <textarea id="education" placeholder="Degree, School, Year" style="min-height:92px;"></textarea>
+
+              <label for="experience">Experience</label>
+              <textarea id="experience" placeholder="Role @ Company — Start - End\n• Achievement..." style="min-height:120px;"></textarea>
+
+              <label for="projects">Projects</label>
+              <textarea id="projects" placeholder="Project — Tech stack\n• Outcome..." style="min-height:92px;"></textarea>
+
+              <div class="row2">
+                <div>
+                  <label for="certifications">Certifications</label>
+                  <textarea id="certifications" placeholder="AWS Certified..." style="min-height:92px;"></textarea>
+                </div>
+                <div>
+                  <label for="languages">Languages</label>
+                  <textarea id="languages" placeholder="English (Native)" style="min-height:92px;"></textarea>
+                </div>
+              </div>
+
+              <label for="jobKeywords">Job keywords (comma separated)</label>
+              <textarea id="jobKeywords" placeholder="Add keywords from the target job description to improve ATS score..." style="min-height:80px;"></textarea>
+
+              <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+                <button id="btnKeywordOptimize" type="button"><i class="fa-solid fa-key" style="margin-right:8px;"></i>Keyword optimize</button>
+              </div>
+              <div id="keywordOptimizationBox" class="help" style="margin-top:10px;"></div>
+
+              <div id="aiImprovementsBox" class="help" style="margin-top:10px;"></div>
+            </div>
+          </section>
+
+          <section class="panel" style="overflow:hidden;">
+            <div class="hd">
+              <div class="title">Live preview</div>
+              <div class="tag"><i class="fa-solid fa-eye"></i> ATS-friendly</div>
+            </div>
+            <div class="bd">
+              <div class="scoreRow" style="margin-bottom:12px;">
+                <div style="display:flex;align-items:center;gap:14px;">
+                  <div class="ring" id="atsCircle"><div class="num" id="atsScoreNum">0</div></div>
+                  <div>
+                    <div style="font-weight:1000;">ATS Score</div>
+                    <div style="color:var(--muted); font-size:13px; margin-top:4px;">Auto-analyzed as you edit</div>
+                  </div>
+                </div>
+                <button id="btnGoATS" type="button" class="primary"><i class="fa-solid fa-chart-line" style="margin-right:8px;"></i>ATS</button>
+              </div>
+
+              <div id="resumePreview" class="previewWrap">
+                <div class="previewPaper" style="padding:18px;">
+                  <div style="color:var(--muted);">Start editing your resume to see the preview.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="panel" style="margin-top:14px;">
+          <div class="hd"><div class="title">AI Panel</div><div class="tag">Template-aware suggestions</div></div>
+          <div class="bd">
+            <div class="aiGrid">
+              <div>
+                <div style="font-weight:1000;">AI Generate</div>
+                <div class="help" style="margin-top:6px;">
+                  Use these quick actions in the sidebar to generate a summary, suggest skills, and improve your resume.
+                </div>
+              </div>
+              <div>
+                <div style="font-weight:1000;">AI Keyword Optimization</div>
+                <div class="help" style="margin-top:6px;">
+                  Provide job keywords above, then click <b>Keyword optimize</b> to update skills.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+    <div id="pageATS" class="appShell hidden">
+      <aside class="sidebar">
+        <div class="panel">
+          <div class="hd"><div class="title">Navigation</div><div class="tag">ATS</div></div>
+          <div class="bd">
+            <div class="nav">
+              <div class="item" data-nav="dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</div>
+              <div class="item" data-nav="builder"><i class="fa-solid fa-pen-to-square"></i> Builder</div>
+              <div class="item active" data-nav="ats"><i class="fa-solid fa-circle-nodes"></i> ATS</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <main class="mainCol">
+        <div class="panel">
+          <div class="hd"><div class="title">ATS Analysis</div><div class="tag"><i class="fa-solid fa-rectangle-list"></i> Detailed score</div></div>
+          <div class="bd">
+            <div class="scoreRow">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div class="ring" id="atsCircle"><div class="num" id="atsScoreNum">0</div></div>
+                <div>
+                  <div style="font-weight:1000;">Overall: <span id="atsOverall">0</span>/100</div>
+                  <div style="color:var(--muted); font-size:13px; margin-top:4px;">We check summary quality, keywords, skills coverage, and section coverage</div>
+                </div>
+              </div>
+              <button id="btnRunATS" type="button" class="primary"><i class="fa-solid fa-magnifying-glass" style="margin-right:8px;"></i>Re-analyze</button>
+            </div>
+
+            <div id="atsCards" class="cards" style="grid-template-columns:1fr 1fr; margin-top:12px;"></div>
+
+            <div class="panel" style="margin-top:14px;">
+              <div class="hd"><div class="title">Improvement tips</div><div class="tag">Actionable</div></div>
+              <div class="bd" id="atsTips" style="color:var(--muted); font-size:14px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:14px;">
+          <div class="hd"><div class="title">Resume preview</div><div class="tag">ATS-friendly formatting</div></div>
+          <div class="bd" id="resumePreview"></div>
+        </div>
+      </main>
+    </div>
+
+  </div>
+
+  <script type="module">
+    import { init } from './assets/app.js';
+    window.addEventListener('load', () => {
+      AOS.init({ once: true, duration: 520 });
+      init();
+    });
+  </script>
+</body>
+</html>
+

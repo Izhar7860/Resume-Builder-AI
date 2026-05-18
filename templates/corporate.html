@@ -1,0 +1,74 @@
+<!-- Corporate template placeholders: {{name}}, {{headline}}, {{contact}}, {{summary}}, {{skills}}, {{education}}, {{experience}}, {{projects}}, {{certifications}}, {{languages}} -->
+
+<div class="t-corp">
+  <div class="t-corp__bar"></div>
+
+  <header class="t-corp__hdr">
+    <div>
+      <div class="t-corp__name">{{name}}</div>
+      <div class="t-corp__headline">{{headline}}</div>
+    </div>
+    <div class="t-corp__contact">{{contact}}</div>
+  </header>
+
+  <div class="t-corp__grid">
+    <main>
+      <section class="t-corp__sec">
+        <h3>Profile Summary</h3>
+        <div class="t-corp__body">{{summary}}</div>
+      </section>
+
+      <section class="t-corp__sec">
+        <h3>Experience</h3>
+        <div class="t-corp__body">{{experience}}</div>
+      </section>
+
+      <section class="t-corp__sec">
+        <h3>Projects</h3>
+        <div class="t-corp__body">{{projects}}</div>
+      </section>
+
+      <section class="t-corp__sec">
+        <h3>Certifications</h3>
+        <div class="t-corp__body">{{certifications}}</div>
+      </section>
+    </main>
+
+    <aside>
+      <section class="t-corp__sec">
+        <h3>Core Skills</h3>
+        <div class="t-corp__body">{{skills}}</div>
+      </section>
+
+      <section class="t-corp__sec">
+        <h3>Education</h3>
+        <div class="t-corp__body">{{education}}</div>
+      </section>
+
+      <section class="t-corp__sec">
+        <h3>Languages</h3>
+        <div class="t-corp__body">{{languages}}</div>
+      </section>
+    </aside>
+  </div>
+
+  <div class="t-corp__foot">Generated with AI Resume Builder</div>
+</div>
+
+<style>
+  .t-corp{ font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; color:#0b1220; }
+  .t-corp__bar{ height:10px; background: linear-gradient(90deg,#2563eb,#10b981); margin:0 -28px 14px -28px; }
+  .t-corp__hdr{ display:flex; justify-content:space-between; gap:16px; align-items:flex-start; margin-bottom:14px; }
+  .t-corp__name{ font-size:29px; font-weight:950; letter-spacing:-0.35px; }
+  .t-corp__headline{ margin-top:5px; font-size:12.8px; color:#1f2937; font-weight:750; }
+  .t-corp__contact{ text-align:right; white-space:pre-line; font-size:12.2px; color:#1f2937; line-height:1.35; }
+
+  .t-corp__grid{ display:grid; grid-template-columns: 1fr 0.42fr; gap:18px; }
+  .t-corp__sec{ margin-bottom:14px; }
+  .t-corp__sec h3{ margin:0 0 8px; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#0f172a; opacity:.82; }
+  .t-corp__body{ white-space:pre-line; font-size:13.2px; line-height:1.55; color:#0b1220; }
+  .t-corp__foot{ margin-top:6px; font-size:11.5px; color:#475569; border-top:1px solid #e5e7eb; padding-top:10px; }
+
+  @media print{ .t-corp{ color:#000; } .t-corp__bar{ background: #111827; } }
+</style>
+
