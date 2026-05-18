@@ -8,9 +8,15 @@ let useLocalMode = false;
 
 function getFirebaseConfig(){
   const config = window.FIREBASE_CONFIG;
-  if(!config || !config.apiKey || !config.projectId){
+  if(!config){
+    console.warn('⚠️  window.FIREBASE_CONFIG not found. Ensure Firebase config is loaded before app initialization.');
     return null;
   }
+  if(!config.apiKey || !config.projectId){
+    console.error('❌ Firebase config incomplete. Missing required fields:', config);
+    return null;
+  }
+  console.log('✅ Firebase config found:', config.projectId);
   return config;
 }
 

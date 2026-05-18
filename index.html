@@ -18,8 +18,19 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 
-  <!-- Load Firebase configuration -->
-  <script src="./assets/Firebase-config.js"></script>
+  <!-- Firebase Configuration - MUST be loaded before app.js -->
+  <script>
+    window.FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDVw3YMkkMX7lo9HBYPp3Bvg3BrpeGcaN0",
+      authDomain: "resume-builder-f4340.firebaseapp.com",
+      projectId: "resume-builder-f4340",
+      storageBucket: "resume-builder-f4340.firebasestorage.app",
+      messagingSenderId: "478022312184",
+      appId: "1:478022312184:web:3769c913e346f4f5391b0d",
+      measurementId: "G-QVXXK8BZRQ"
+    };
+    console.log('✅ Firebase config loaded:', window.FIREBASE_CONFIG.projectId);
+  </script>
 </head>
 <body data-theme="dark">
   <div id="toastRoot" class="toast" aria-live="polite"></div>
